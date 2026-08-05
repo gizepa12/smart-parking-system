@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: smart-parking-system
+  profiles:
+    active: dev
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-super-secret-key-min-32-chars-long-please}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000} # 1 hour
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.springframework.security: INFO

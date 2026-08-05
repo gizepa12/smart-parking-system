@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:parkingdb}
+    username: ${DB_USERNAME:parking_user}
+    password: ${DB_PASSWORD:parking_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # NOTE: `update` is used here for simplicity. In a real production
+      # rollout, replace with `validate` and manage schema via Flyway/Liquibase.
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
